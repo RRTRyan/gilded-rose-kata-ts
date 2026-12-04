@@ -105,12 +105,16 @@ describe('Gilded Rose characterization', () => {
   });
 
   describe('Conjured Mana Cake', () => {
-    it('currently behaves like a normal item', () => {
-      expectItem('Conjured Mana Cake', 3, 6, 1, 2, 5);
+    it('degrades twice as fast as a normal item', () => {
+      expectItem('Conjured Mana Cake', 3, 6, 1, 2, 4);
     });
 
-    it('currently degrades twice after expiry', () => {
-      expectItem('Conjured Mana Cake', 0, 6, 1, -1, 4);
+    it('degrades four times as fast after expiry', () => {
+      expectItem('Conjured Mana Cake', 0, 6, 1, -1, 2);
+    });
+
+    it('degrades four times as fast when already expired', () => {
+      expectItem('Conjured Mana Cake', -1, 6, 1, -2, 2);
     });
 
     it('never drops quality below 0', () => {
